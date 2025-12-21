@@ -1,0 +1,6 @@
+0.000000
+Exact Integral = -0.000000
+Relative Error = 1.000000
+0.000000
+Exact Integral = -0.000000
+Relative Error = 1.000000

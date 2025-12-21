@@ -1,0 +1,3 @@
+
+Power regression equation:
+y = 2.4871 x^1.9899

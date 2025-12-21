@@ -1,0 +1,6 @@
+The inverse of the matrix is:
+4 3 -1 
+-2 -2 1 
+5 4 -1 
+The solution vector x is:
+2 3 -1 
