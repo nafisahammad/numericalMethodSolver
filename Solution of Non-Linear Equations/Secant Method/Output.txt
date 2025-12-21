@@ -1,0 +1,2 @@
+Root of the given equation=1.32472
+No. of iterations = 4
