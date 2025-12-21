@@ -91,6 +91,8 @@
 ---
 
 ## Solution of Linear Equations
+[Go to Folder](./Solution%20of%20Linear%20Equations)
+
 
 ### Gauss Elimination
 #### Gauss Elimination Theory
@@ -264,7 +266,7 @@ void GaussJordan(vector<vector<double>> &a, ofstream &out)
             out << a[i][j] << " ";
         out << "\n";
     }
-    // ... [Status checks omitted for brevity in README snippet, full code assumes standard flow] ...
+
     out << "Roots are: ";
     for (int i = 0; i < n; i++)
         out << a[i][n] << " ";
@@ -336,7 +338,7 @@ void LU_Decomposition_Method(ifstream &in, ofstream &out)
         in >> b[i];
     }
     vector<vector<double>> l(n, vector<double>(n)), u(n, vector<double>(n));
-    // ... [Decomposition Logic] ...
+
     for (int i = 0; i < n; i++)
     {
         for (int k = i; k < n; k++)
@@ -356,10 +358,10 @@ void LU_Decomposition_Method(ifstream &in, ofstream &out)
             }
         }
     }
-    // ... [Forward/Back Substitution] ...
+
     vector<double> y(n), x(n);
-    for (int i = 0; i < n; i++) { /* Solve LY=B */ double sum=0; for(int j=0;j<i;j++) sum+=l[i][j]*y[j]; y[i]=b[i]-sum; }
-    for (int i = n-1; i >= 0; i--) { /* Solve UX=Y */ double sum=0; for(int j=i+1;j<n;j++) sum+=u[i][j]*x[j]; x[i]=(y[i]-sum)/u[i][i]; }
+    for (int i = 0; i < n; i++) { double sum=0; for(int j=0;j<i;j++) sum+=l[i][j]*y[j]; y[i]=b[i]-sum; }
+    for (int i = n-1; i >= 0; i--) { double sum=0; for(int j=i+1;j<n;j++) sum+=u[i][j]*x[j]; x[i]=(y[i]-sum)/u[i][i]; }
 
     out << "\nSolution:\n";
     for (int i = 0; i < n; i++)
@@ -408,7 +410,7 @@ This method finds the inverse using elementary row operations (Gauss-Jordan) on 
 #include <bits/stdc++.h>
 using namespace std;
 
-// ... [Helper functions getCofactor, determinant, adjoint omitted for brevity] ...
+
 
 int main()
 {
@@ -419,18 +421,18 @@ int main()
     in >> n;
     vector<vector<double>> a(n, vector<double>(n));
     vector<double> b(n);
-    // ... [Read Input] ...
+
     for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) in >> a[i][j];
     for (int i = 0; i < n; i++) in >> b[i];
     
-    // ... [Calculate Inverse] ...
-    // Using Adjoint method in this implementation
+
+
     
     out << "The inverse of the matrix is:\n";
-    // ... [Print Inverse] ...
+
     
     out << "The solution vector x is:\n";
-    // ... [Print Solution] ...
+
     
     in.close();
     out.close();
@@ -459,6 +461,8 @@ The solution vector x is:
 ---
 
 ## Solution of Non-Linear Equations
+[Go to Folder](./Solution%20of%20Non-Linear%20Equations)
+
 
 ### Bisection Method
 #### Bisection Method Theory
@@ -483,12 +487,12 @@ The method uses a divide and conquer strategy and guarantees convergence if the 
 #include<vector>
 using namespace std;
 
-// Global vector to store coefficients
-// P(x) = c[0]x^n + c[1]x^{n-1} + ... + c[n]
+
+
 vector<double> coeffs;
 int degree;
 
-// Evaluate polynomial using Horner's Method
+
 double func(double x) {
     double res = coeffs[0];
     for (int i = 1; i <= degree; i++)
@@ -504,14 +508,14 @@ void bisection(double a, double b, double tol) {
 
     double c = a;
     while ((b-a) >= tol) {
-        // Find middle point
+
         c = (a+b)/2;
 
-        // Check if middle point is root
+
         if (func(c) == 0.0)
             break;
 
-        // Decide the side to repeat the steps
+
         else if (func(c)*func(a) < 0)
             b = c;
         else
@@ -521,7 +525,7 @@ void bisection(double a, double b, double tol) {
 }
 
 int main() {
-    // Input Degree
+
     cout << "Enter degree of polynomial: ";
     cin >> degree;
     
@@ -576,12 +580,12 @@ It is generally faster than Bisection but can be slower than Newton-Raphson. It 
 #include<vector>
 using namespace std;
 
-// Global vector to store coefficients
-// P(x) = c[0]x^n + c[1]x^{n-1} + ... + c[n]
+
+
 vector<double> coeffs;
 int degree;
 
-// Evaluate polynomial using Horner's Method
+
 double func(double x) {
     double res = coeffs[0];
     for (int i = 1; i <= degree; i++)
@@ -597,14 +601,14 @@ void regulaFalsi(double a, double b, double tol) {
 
     double c = a;
     for (int i=0; i < 10000; i++) {
-        // Find the point that touches x axis
+
         c = (a*func(b) - b*func(a))/ (func(b) - func(a));
 
-        // Check if the above found point is root
+
         if (std::abs(func(c)) < tol)
             break;
 
-        // Decide the side to repeat the steps
+
         else if (func(c)*func(a) < 0)
             b = c;
         else
@@ -614,7 +618,7 @@ void regulaFalsi(double a, double b, double tol) {
 }
 
 int main() {
-    // Input Degree
+
     cout << "Enter degree of polynomial: ";
     cin >> degree;
     
@@ -667,11 +671,11 @@ The method converges quadratically, meaning the number of correct digits roughly
 #include<vector>
 using namespace std;
 
-// Global vector to store coefficients
+
 vector<double> coeffs;
 int degree;
 
-// Evaluate polynomial using Horner's Method
+
 double func(double x) {
     double res = coeffs[0];
     for (int i = 1; i <= degree; i++)
@@ -679,9 +683,9 @@ double func(double x) {
     return res;
 }
 
-// Evaluate derivative of polynomial
+
 double derivFunc(double x) {
-    // P'(x) = n*c[0]x^{n-1} + (n-1)*c[1]x^{n-2} + ... + 1*c[n-1]
+
     double res = coeffs[0] * degree;
     for (int i = 1; i < degree; i++)
        res = res * x + coeffs[i] * (degree - i);
@@ -693,14 +697,14 @@ void newtonRaphson(double x, double tol) {
     while (abs(h) >= tol) {
         h = func(x) / derivFunc(x);
         
-        // x(i+1) = x(i) - f(x) / f'(x)
+
         x = x - h;
     }
     cout << "The value of the root is : " << x << endl;
 }
 
 int main() {
-    // Input Degree
+
     cout << "Enter degree of polynomial: ";
     cin >> degree;
     
@@ -753,12 +757,12 @@ It does not require the calculation of derivatives, which is an advantage over N
 #include<vector>
 using namespace std;
 
-// Global vector to store coefficients
-// P(x) = c[0]x^n + c[1]x^{n-1} + ... + c[n]
+
+
 vector<double> coeffs;
 int degree;
 
-// Evaluate polynomial using Horner's Method
+
 double func(double x) {
     double res = coeffs[0];
     for (int i = 1; i <= degree; i++)
@@ -770,13 +774,13 @@ void secant(double x1, double x2, double tol) {
     double n = 0, xm, x0, c;
     if (func(x1) * func(x2) < 0) {
         do {
-            // calculate the intermediate value
+
             x0 = (x1 * func(x2) - x2 * func(x1)) / (func(x2) - func(x1));
 
-            // check if x0 is root of equation or not
+
             c = func(x1) * func(x0);
 
-            // update the value of interval
+
             x1 = x2;
             x2 = x0;
 
@@ -795,7 +799,7 @@ void secant(double x1, double x2, double tol) {
 }
 
 int main() {
-    // Input Degree
+
     cout << "Enter degree of polynomial: ";
     cin >> degree;
     
@@ -828,6 +832,8 @@ No. of iterations = 4
 ---
 
 ## Interpolation and Approximation
+[Go to Folder](./Interpolation%20and%20Approximation)
+
 
 ### Newton Forward Interpolation
 #### Newton Forward Theory
@@ -1244,6 +1250,8 @@ Interpolated value at X = 2.5 is: 6.25
 ---
 
 ## Numerical Integration
+[Go to Folder](./Numerical%20Integration)
+
 
 ### Simpson' Method
 #### Simpson' Method Theory
@@ -1341,7 +1349,7 @@ int main()
     out << "Exact Integral = " << Iexact << endl;
     out << "Relative Error = " << relative_error << endl;
     
-    // ... [Second case for handling multiple inputs if needed] ...
+
     
     in.close();
     out.close();
@@ -1365,6 +1373,8 @@ Relative Error = 1.000000
 ---
 
 ## Numerical Differentiation
+[Go to Folder](./Numerical%20Differentiation)
+
 
 ### Differentiation
 #### Differentiation Theory
@@ -1445,7 +1455,7 @@ int main()
     }
     else
     {
-        // Backward logic...
+
         double u = (p - x[n - 1]) / h;
         double d1 = 0, d2 = 0;
         double u1 = 1, f1 = 1;
@@ -1496,6 +1506,8 @@ Forward Second Derivative = nan
 ---
 
 ## Curve Fitting (Regression)
+[Go to Folder](./Curve%20Fitting%20(Regression))
+
 
 ### Linear Regression
 #### Linear Regression Theory
