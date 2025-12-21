@@ -1,0 +1,11 @@
+
+Forward Difference Table:
+         1     1.718     2.953     5.073     8.716
+     2.718     4.671     8.026    13.789
+     7.389    12.697    21.815
+    20.086    34.512
+    54.598
+
+Interpolated value f(1.5) = 4.57159
+
+Program Ended

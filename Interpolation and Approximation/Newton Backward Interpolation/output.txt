@@ -1,0 +1,11 @@
+
+Backward Difference Table:
+         1
+     2.718     1.718
+     7.389     4.671     2.953
+    20.086    12.697     8.026     5.073
+    54.598    34.512    21.815    13.789     8.716
+
+Interpolated value f(2.5) = 12.0767
+
+Program Ended
