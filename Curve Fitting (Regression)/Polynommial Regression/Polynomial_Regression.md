@@ -16,8 +16,10 @@ where:
 2. Calculate power sums:
    - $S_k = \sum_{i=1}^{n} x_i^k$ for $k = 0, 1, 2, ..., 2m$
    - $T_r = \sum_{i=1}^{n} x_i^r \cdot y_i$ for $r = 0, 1, 2, ..., m$
-3. Construct the system of normal equations in matrix form:
-   $$\begin{bmatrix} S_0 & S_1 & S_2 & \cdots & S_m \\ S_1 & S_2 & S_3 & \cdots & S_{m+1} \\ S_2 & S_3 & S_4 & \cdots & S_{m+2} \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ S_m & S_{m+1} & S_{m+2} & \cdots & S_{2m} \end{bmatrix} \begin{bmatrix} a_0 \\ a_1 \\ a_2 \\ \vdots \\ a_m \end{bmatrix} = \begin{bmatrix} T_0 \\ T_1 \\ T_2 \\ \vdots \\ T_m \end{bmatrix}$$
+3. Construct the system of normal equations. For each row $r$ (where $r = 0, 1, ..., m$), the equation is:
+   $\sum_{j=0}^{m} a_j \cdot S_{r+j} = T_r$
+   
+   This creates an $(m+1) \times (m+1)$ system of linear equations that can be solved for the coefficients $a_0, a_1, ..., a_m$.
 4. Solve the system using **Gaussian Elimination with Partial Pivoting**:
    - Forward elimination: reduce the augmented matrix to upper triangular form
    - Partial pivoting: swap rows to maximize diagonal elements for numerical stability
